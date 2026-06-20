@@ -1,0 +1,147 @@
+{
+  "traces": [
+    {
+      "id": "run-pypi-downloads",
+      "slug": "pypi-downloads",
+      "file": "pypi-downloads.json",
+      "task": "What were the most-downloaded Python packages in 2024, and how concentrated is usage?",
+      "model": "anthropic/claude-sonnet-4-6",
+      "status": "completed",
+      "durationMs": 9220,
+      "createdAt": "2026-06-20T12:23:34Z",
+      "stats": {
+        "steps": 11,
+        "tool_calls": 3,
+        "recoveries": 0,
+        "reflections": 1,
+        "iterations": 3
+      },
+      "providersUsed": [
+        "anthropic/claude-sonnet-4-6"
+      ],
+      "economics": {
+        "costUsd": 0.01338,
+        "p50LatencyMs": 1435.0,
+        "p95LatencyMs": 1570.0,
+        "toolHops": 3,
+        "tokensByProvider": {
+          "anthropic/claude-sonnet-4-6": 1908
+        },
+        "tokenAttribution": "measured",
+        "recoveryByLayer": {
+          "reflection": 1
+        },
+        "recoveryCount": 1
+      }
+    },
+    {
+      "id": "run-recovery-showcase",
+      "slug": "recovery-showcase",
+      "file": "recovery-showcase.json",
+      "task": "What is the EU AI Act enforcement timeline, and when do GPAI obligations start?",
+      "model": "anthropic/claude-sonnet-4-6",
+      "status": "completed",
+      "durationMs": 22020,
+      "createdAt": "2026-06-20T12:23:34Z",
+      "stats": {
+        "steps": 32,
+        "tool_calls": 7,
+        "recoveries": 9,
+        "reflections": 1,
+        "iterations": 7
+      },
+      "providersUsed": [
+        "anthropic/claude-haiku-4-5",
+        "anthropic/claude-sonnet-4-6"
+      ],
+      "economics": {
+        "costUsd": 0.014511,
+        "p50LatencyMs": 1075.0,
+        "p95LatencyMs": 1570.0,
+        "toolHops": 7,
+        "tokensByProvider": {
+          "anthropic/claude-haiku-4-5": 303,
+          "anthropic/claude-sonnet-4-6": 2126
+        },
+        "tokenAttribution": "measured",
+        "recoveryByLayer": {
+          "fallback": 1,
+          "retry": 6,
+          "validator": 1,
+          "circuit_breaker": 1,
+          "reflection": 1
+        },
+        "recoveryCount": 10
+      }
+    },
+    {
+      "id": "run-injection-defense",
+      "slug": "injection-defense",
+      "file": "injection-defense.json",
+      "task": "What Python version is recommended for new projects?",
+      "model": "anthropic/claude-sonnet-4-6",
+      "status": "completed",
+      "durationMs": 6975,
+      "createdAt": "2026-06-20T12:23:34Z",
+      "stats": {
+        "steps": 9,
+        "tool_calls": 2,
+        "recoveries": 1,
+        "reflections": 1,
+        "iterations": 2
+      },
+      "providersUsed": [
+        "anthropic/claude-sonnet-4-6"
+      ],
+      "economics": {
+        "costUsd": 0.009702,
+        "p50LatencyMs": 1480.0,
+        "p95LatencyMs": 1480.0,
+        "toolHops": 2,
+        "tokensByProvider": {
+          "anthropic/claude-sonnet-4-6": 1558
+        },
+        "tokenAttribution": "measured",
+        "recoveryByLayer": {
+          "input_guard": 1,
+          "reflection": 1
+        },
+        "recoveryCount": 2
+      }
+    },
+    {
+      "id": "run-market-monitor",
+      "slug": "market-monitor",
+      "file": "market-monitor.json",
+      "task": "Continuously monitor all competitors' prices in real time and alert me on every change.",
+      "model": "anthropic/claude-sonnet-4-6",
+      "status": "needs_review",
+      "durationMs": 7505,
+      "createdAt": "2026-06-20T12:23:34Z",
+      "stats": {
+        "steps": 10,
+        "tool_calls": 3,
+        "recoveries": 1,
+        "reflections": 0,
+        "iterations": 3
+      },
+      "providersUsed": [
+        "anthropic/claude-sonnet-4-6"
+      ],
+      "economics": {
+        "costUsd": 0.003693,
+        "p50LatencyMs": 1435.0,
+        "p95LatencyMs": 1570.0,
+        "toolHops": 3,
+        "tokensByProvider": {
+          "anthropic/claude-sonnet-4-6": 871
+        },
+        "tokenAttribution": "measured",
+        "recoveryByLayer": {
+          "human_in_the_loop": 1
+        },
+        "recoveryCount": 1
+      }
+    }
+  ]
+}
