@@ -1,0 +1,19 @@
+.env
+.env.local
+node_modules
+.next
+dist
+__pycache__
+.venv
+*.db
+.vercel
+build.log
+.DS_Store
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+.pytest_cache
+agent_memory.db
+# eval harness CI artifacts (the committed dashboard/public/evals.json is the published summary)
+backend/evals/results/
+backend/eval-scorecard.md
+backend/agent/__pycache__
