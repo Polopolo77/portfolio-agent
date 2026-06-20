@@ -1,0 +1,43 @@
+[project]
+name = "research-assistant-agent"
+version = "1.0.0"
+description = "An autonomous Research Assistant agent built from scratch (no LangChain) — hand-coded ReAct loop, 5-layer error recovery, and persistent SQLite memory."
+readme = "../README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Paul-Émile Chenal", email = "paulemilechenal@gmail.com" }]
+keywords = ["ai-agent", "react", "tool-calling", "anthropic", "claude", "from-scratch"]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "anthropic>=0.40",
+    "ddgs>=6.0",
+    "httpx>=0.27",
+    "jsonschema>=4.20",
+    "sse-starlette>=2.1",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+# Optional OpenTelemetry GenAI tracing. Without these the agent emits the same
+# span shape as JSON lines; with them it produces real OTel spans (console by
+# default, OTLP via OTEL_EXPORTER_OTLP_ENDPOINT).
+otel = [
+    "opentelemetry-sdk>=1.27",
+    "opentelemetry-exporter-otlp-proto-http>=1.27",
+]
+
+[project.urls]
+Homepage = "https://github.com/paulemilechenal/portfolio-agent"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent"]
