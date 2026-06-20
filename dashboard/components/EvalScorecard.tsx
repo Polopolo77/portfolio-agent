@@ -85,6 +85,13 @@ export function EvalScorecard() {
         destination scorers (citations, completeness). Runs in CI on every PR.
         {summary.judgeUsed ? " LLM judge enabled." : ""}
       </p>
+      {!summary.judgeUsed ? (
+        <p className="mt-1.5 text-[10.5px] leading-snug text-[var(--text-dim)]">
+          These scores measure the <strong>harness and scorers</strong> against
+          deterministic mock model outputs (a regression gate, $0/CI) — not frontier
+          model quality. The LLM-as-judge path grades real model output separately.
+        </p>
+      ) : null}
     </section>
   );
 }
