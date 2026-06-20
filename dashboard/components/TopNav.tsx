@@ -38,7 +38,7 @@ export function TopNav({ live }: { live: boolean }) {
           </span>
           <ThemeToggle />
           <a
-            href="https://github.com/paulemilechenal"
+            href="https://github.com/Polopolo77/portfolio-agent"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Source on GitHub"

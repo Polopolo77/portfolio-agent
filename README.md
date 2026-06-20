@@ -200,6 +200,6 @@ the OTel instrumentation possible without fighting a framework's abstractions. S
 ## Author
 
 **Paul-Émile Chenal** — AI engineer.
-Email: paulemilechenal@gmail.com · GitHub: `@paulemilechenal`
+Email: paulemilechenal@gmail.com · GitHub: [`Polopolo77/portfolio-agent`](https://github.com/Polopolo77/portfolio-agent)
 
 Licensed under the MIT License — see [`LICENSE`](LICENSE).
