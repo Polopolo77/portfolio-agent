@@ -1,0 +1,20 @@
+# Run the Research Assistant agent backend locally:  docker compose up --build
+# Author: Paul-Émile Chenal
+services:
+  agent-backend:
+    build: .
+    container_name: research-assistant-agent
+    ports:
+      - "8000:8000"
+    environment:
+      # provide keys via a local .env file (never commit it)
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - AGENT_MODEL=${AGENT_MODEL:-claude-sonnet-4-6}
+      - AGENT_DB=/data/agent_memory.db
+    volumes:
+      - agent-data:/data
+    restart: unless-stopped
+
+volumes:
+  agent-data:
