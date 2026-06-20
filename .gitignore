@@ -17,3 +17,6 @@ agent_memory.db
 backend/evals/results/
 backend/eval-scorecard.md
 backend/agent/__pycache__
+
+# local editor/tool launch config
+.claude/
