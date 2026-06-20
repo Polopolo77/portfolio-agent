@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — distilled from DESIGN.md (Linear primary, Vercel)  */
+/*                                                                    */
+/* LIGHT is the default theme (:root). DARK is opt-in via             */
+/* [data-theme="dark"], and is also applied automatically when the OS */
+/* prefers dark AND the user hasn't made an explicit choice.          */
+/* ------------------------------------------------------------------ */
+
+/* ---- LIGHT (default) ------------------------------------------------ */
+/* A re-derived "daylight mission-control": a warm paper canvas, a cool */
+/* neutral ladder climbing in lightness, one rationed indigo accent     */
+/* deepened for AA contrast on white, and AA-safe semantic colors.      */
+:root {
+  --bg: #fbfbfa;            /* Paper — page background, lightest canvas */
+  --surface: #ffffff;       /* Card base / nav (elevation 1) */
+  --surface-2: #f4f4f3;     /* Tool-I/O wells, deep cards, inputs */
+  --border: #e7e7e4;        /* Hairline borders, dividers */
+  --border-strong: #d4d4d0; /* Hover borders, active separators */
+  --muted: #8a8d92;         /* Disabled / placeholder / low-emphasis */
+  --text-dim: #5b5f66;      /* Secondary text, captions, icon strokes (AA on paper) */
+  --text: #1c1d1f;          /* Primary text (near-ink, not pure black) */
+
+  --accent: #4b4fc4;        /* Indigo, deepened for AA on white (~5:1) */
+  --accent-hover: #3f43b3;
+  --accent-soft: rgba(75, 79, 196, 0.08);  /* selected-row / active-node wash */
+  --accent-ring: rgba(75, 79, 196, 0.40);
+  --on-accent: #ffffff;     /* text/icon on a filled accent button */
+
+  /* Semantic — darkened so text/icons hit AA on light surfaces */
+  --ok: #1a7f37;
+  --warn: #8a5a00;
+  --err: #c4291f;
+  --info: #0b7285;
+
+  --radius-card: 12px;
+  --radius-ctrl: 8px;
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --shadow-2: 0 4px 16px rgba(16, 24, 40, 0.08);
+
+  color-scheme: light;
+}
+
+/* ---- DARK (explicit opt-in) ---------------------------------------- */
+:root[data-theme="dark"] {
+  --bg: #08090a;
+  --surface: #0f1011;
+  --surface-2: #161718;
+  --border: #23252a;
+  --border-strong: #323334;
+  --muted: #62666d;
+  --text-dim: #8a8f98;
+  --text: #f7f8f8;
+
+  --accent: #5e6ad2;
+  --accent-hover: #6e79de;
+  --accent-soft: rgba(94, 106, 210, 0.12);
+  --accent-ring: rgba(94, 106, 210, 0.45);
+  --on-accent: #ffffff;
+
+  --ok: #3fb950;
+  --warn: #d29922;
+  --err: #f85149;
+  --info: #39c5cf;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+/* ---- DARK (system preference, only when user hasn't chosen) -------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --bg: #08090a;
+    --surface: #0f1011;
+    --surface-2: #161718;
+    --border: #23252a;
+    --border-strong: #323334;
+    --muted: #62666d;
+    --text-dim: #8a8f98;
+    --text: #f7f8f8;
+
+    --accent: #5e6ad2;
+    --accent-hover: #6e79de;
+    --accent-soft: rgba(94, 106, 210, 0.12);
+    --accent-ring: rgba(94, 106, 210, 0.45);
+    --on-accent: #ffffff;
+
+    --ok: #3fb950;
+    --warn: #d29922;
+    --err: #f85149;
+    --info: #39c5cf;
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+  }
+}
+
+/* expose tokens to Tailwind v4 utilities via @theme inline */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-text-dim: var(--text-dim);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
+  --color-info: var(--info);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv01" on, "ss03" on;
+  /* smooth the cross-fade when toggling themes */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1 { letter-spacing: -0.012em; }
+h2 { letter-spacing: -0.011em; }
+h3 { letter-spacing: -0.01em; }
+
+/* thin, quiet scrollbars to match the command-deck vibe */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+  border: 2px solid var(--bg);
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* focus ring used across interactive elements */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-ring);
+}
+
+/* respect reduced-motion: kill the looping/transition animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -480px 0; }
+  100% { background-position: 480px 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    var(--surface-2) 50%,
+    var(--surface) 100%
+  );
+  background-size: 480px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes node-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.step-enter { animation: node-in 0.22s ease-out both; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fade-in 0.25s ease-out both; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--accent-ring); }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+
+/* status-dot pulse that follows whatever color the dot carries */
+@keyframes status-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 55%, transparent); }
+  70% { box-shadow: 0 0 0 5px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.status-pulse { animation: status-pulse 1.6s ease-out infinite; }
+
+/* replay scrubber thumb */
+.replay-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 13px;
+  width: 13px;
+  border-radius: 9999px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.replay-range::-webkit-slider-thumb:hover { transform: scale(1.18); }
+.replay-range::-moz-range-thumb {
+  height: 13px;
+  width: 13px;
+  border-radius: 9999px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+
+/* markdown report typography */
+.report :where(h1) { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.75rem; letter-spacing: -0.012em; color: var(--text); }
+.report :where(h2) { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.5rem; letter-spacing: -0.011em; color: var(--text); }
+.report :where(h3) { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.4rem; color: var(--text); }
+.report :where(p) { color: var(--text-dim); line-height: 1.7; margin: 0 0 0.75rem; }
+.report :where(strong) { color: var(--text); font-weight: 600; }
+.report :where(ul, ol) { margin: 0 0 0.75rem 1.1rem; color: var(--text-dim); line-height: 1.7; }
+.report :where(li) { margin: 0.2rem 0; }
+.report :where(li)::marker { color: var(--accent); }
+.report :where(a) { color: var(--accent); text-decoration: none; }
+.report :where(a):hover { text-decoration: underline; }
+.report :where(blockquote) {
+  border-left: 2px solid var(--border-strong);
+  margin: 0 0 0.75rem;
+  padding-left: 0.85rem;
+  color: var(--text-dim);
+}
+.report :where(code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+}
+.report :where(pre) {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1rem;
+  overflow-x: auto;
+}
+.report :where(pre code) { background: transparent; border: none; padding: 0; }
+.report :where(hr) { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.report :where(table) { width: 100%; border-collapse: collapse; margin: 0 0 0.75rem; font-size: 0.9em; }
+.report :where(th, td) { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+.report :where(th) { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.report :where(td) { color: var(--text-dim); }
